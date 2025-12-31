@@ -1,0 +1,197 @@
+# 📦 Inventory Fast / Slow Movers – VERY CLEAR & BEGINNER-FRIENDLY PIPELINE
+# (Read this like a story: what we do, why we do it, and what file is used)
+
+# ==================================================
+# STEP 1: DATA LOADING
+# ==================================================
+# WHAT WE DO:
+# We read the raw CSV file into Python.
+
+# WHY WE DO IT:
+# The CSV file is just text. Python needs to read it
+# before we can clean, calculate, or analyze anything.
+
+# INPUT FILE:
+# data/raw/sales_inventory_data.csv
+# (This file comes directly from Kaggle)
+
+# FILES USED / MODIFIED:
+# src/data_loading.py
+#   - Contains code to load the CSV file using pandas
+# notebooks/inventory_fast_slow_analysis.ipynb
+#   - Calls the loading function to view the data 
+
+# OUTPUT:
+# Data is now available as a dataframe (table) in Python
+
+
+# ==================================================
+# STEP 2: DATA CLEANING & PREPROCESSING
+# ==================================================
+# WHAT WE DO:
+# We clean the data so it becomes safe to use.
+
+# WHY WE DO IT:
+# Dirty data gives wrong answers.
+# Example:
+# - Missing sales values
+# - Negative stock
+# - Wrong month values
+
+# CLEANING ACTIONS:
+# - Remove rows with missing PRODUCT_ID or UNIT_SALES
+# - Make sure MONTH is between 1 and 12
+# - Remove rows where UNIT_SALES <= 0
+# - Remove rows where QUANTITY_ON_HAND < 0
+# - Keep product names clean and consistent
+
+# FILES USED / MODIFIED:
+# src/preprocessing.py
+#   - Contains all data cleaning rules
+# notebooks/inventory_fast_slow_analysis.ipynb
+#   - Runs and checks cleaned data
+
+# OUTPUT FILE:
+# data/processed/cleaned_sales_inventory_data.csv
+# (Clean and trusted dataset)
+
+
+# ==================================================
+# STEP 3: SALES METRICS CALCULATION
+# ==================================================
+# WHAT WE DO:
+# We calculate how well each product sells.
+
+# WHY WE DO IT:
+# To know which products sell fast and which sell slowly,
+# we need numbers like total sales and average sales.
+
+# CALCULATIONS:
+# - Total UNIT_SALES for each PRODUCT_ID
+# - Average monthly UNIT_SALES
+# - Number of months the product was sold
+
+# FILES USED / MODIFIED:
+# src/sales_metrics.py
+#   - Groups data by PRODUCT_ID
+#   - Calculates totals and averages
+# notebooks/inventory_fast_slow_analysis.ipynb
+
+# OUTPUT FILE:
+# data/processed/monthly_product_sales.csv
+# (One row per product with sales numbers)
+
+
+# ==================================================
+# STEP 4: STOCK STATUS ANALYSIS
+# ==================================================
+# WHAT WE DO:
+# We check whether current stock is enough or risky.
+
+# WHY WE DO IT:
+# A product may sell fast, but if stock is low,
+# the business can lose sales.
+
+# CALCULATIONS:
+# - Convert average monthly sales into daily sales
+# - Calculate how many days stock will last
+# - Identify products with low stock coverage
+
+# FILES USED / MODIFIED:
+# src/stock_analysis.py
+#   - Compares sales speed with stock
+# notebooks/inventory_fast_slow_analysis.ipynb
+
+# OUTPUT FILE:
+# data/processed/product_stock_status.csv
+# (Shows which products are at stock risk)
+
+
+# ==================================================
+# STEP 5: FAST / MEDIUM / SLOW MOVER CLASSIFICATION
+# ==================================================
+# WHAT WE DO:
+# We label each product based on how fast it sells.
+
+# WHY WE DO IT:
+# This helps business teams quickly understand
+# which products need attention.
+
+# CLASSIFICATION RULE:
+# - High average sales  → Fast mover
+# - Medium average sales → Medium mover
+# - Low average sales → Slow mover
+
+# FILES USED / MODIFIED:
+# src/mover_classification.py
+#   - Applies the classification rules
+# notebooks/inventory_fast_slow_analysis.ipynb
+
+# OUTPUT FILE:
+# data/processed/fast_slow_movers.csv
+# (Final list of product movement categories)
+
+
+# ==================================================
+# STEP 6: REORDER SUGGESTIONS
+# ==================================================
+# WHAT WE DO:
+# We decide whether a product should be reordered or not.
+
+# WHY WE DO IT:
+# To avoid running out of stock for fast-selling products
+# and avoid wasting money on slow sellers.
+
+# LOGIC USED:
+# - Use SUPPLY_TIME to know how long restocking takes
+# - Calculate required stock during supply time
+# - Compare required stock with current stock
+
+# DECISIONS:
+# - Fast mover + low stock → Reorder now
+# - Medium mover → Monitor stock
+# - Slow mover → Reduce or stop reorder
+
+# FILES USED / MODIFIED:
+# src/reorder_suggestions.py
+#   - Calculates reorder need and quantity
+# notebooks/inventory_fast_slow_analysis.ipynb
+
+# OUTPUT FILE:
+# outputs/reports/inventory_reorder_insights.txt
+# (Clear reorder instructions)
+
+
+# ==================================================
+# STEP 7: VISUALIZATION & FINAL OUTPUT
+# ==================================================
+# WHAT WE DO:
+# Create charts to explain results visually.
+
+# WHY WE DO IT:
+# Charts are easier to understand than tables,
+# especially for managers and non-technical users.
+
+# CHARTS CREATED:
+# - Monthly sales trend
+# - Fast vs Medium vs Slow movers
+# - Products with stock risk
+
+# FILES USED / MODIFIED:
+# notebooks/inventory_fast_slow_analysis.ipynb
+
+# OUTPUT FILES:
+# outputs/charts/monthly_sales_trend.png
+# outputs/charts/fast_vs_slow_products.png
+# outputs/charts/stock_risk_products.png
+
+
+# ==================================================
+# FINAL RESULT (IN SIMPLE WORDS)
+# ==================================================
+# After this pipeline:
+# - We know which products sell fast and slow
+# - We know which products need reordering
+# - Stock shortages are reduced
+# - Extra inventory is avoided
+# - Business decisions are made using data

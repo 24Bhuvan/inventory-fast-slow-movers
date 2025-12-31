@@ -1,0 +1,9 @@
+Product: Berry Juice | Category: Fast Mover | Action: Reorder Now | Reorder Qty: 751
+Product: Mango Drink | Category: Slow Mover | Action: Do Not Reorder | Reorder Qty: 0
+Product: Strawberry Drink | Category: Medium Mover | Action: Monitor Stock | Reorder Qty: 0
+Product: Cream Soda | Category: Fast Mover | Action: Reorder Now | Reorder Qty: 554
+Product: Diet Soda | Category: Slow Mover | Action: Do Not Reorder | Reorder Qty: 0
+Product: Cola | Category: Medium Mover | Action: Monitor Stock | Reorder Qty: 0
+Product: Diet Cola | Category: Slow Mover | Action: Do Not Reorder | Reorder Qty: 0
+Product: Orange Juice | Category: Medium Mover | Action: Monitor Stock | Reorder Qty: 0
+Product: Cranberry Juice | Category: Fast Mover | Action: Reorder Now | Reorder Qty: 747

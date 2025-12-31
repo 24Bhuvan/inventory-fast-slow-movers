@@ -1,0 +1,56 @@
+inventory-fast-slow-movers/
+│
+├── data/
+│   ├── raw/
+│   │   └── sales_inventory_data.csv
+│   │      # Columns:
+│   │      # PRODUCT_ID, MONTH, UNIT_SALES,
+│   │      # PRODUCT_NAME, SUPPLY_TIME, QUANTITY_ON_HAND
+│   │
+│   └── processed/
+│       ├── cleaned_sales_inventory_data.csv
+│       │   # Cleaned and validated monthly sales data
+│       │
+│       ├── monthly_product_sales.csv
+│       │   # Total and average UNIT_SALES per product
+│       │
+│       ├── product_stock_status.csv
+│       │   # Current stock vs sales rate analysis
+│       │
+│       └── fast_slow_movers.csv
+│           # Final fast / medium / slow mover classification
+│
+├── notebooks/
+│   └── inventory_fast_slow_analysis.ipynb
+│       # End-to-end analysis using the dataset
+│
+├── src/
+│   ├── data_loading.py
+│   │   # Load CSV and set correct data types
+│   │
+│   ├── preprocessing.py
+│   │   # Clean data (missing values, month format)
+│   │
+│   ├── sales_metrics.py
+│   │   # Calculate monthly and average sales per product
+│   │
+│   ├── stock_analysis.py
+│   │   # Analyze QUANTITY_ON_HAND vs sales
+│   │
+│   ├── mover_classification.py
+│   │   # Classify products as fast / medium / slow movers
+│   │
+│   └── reorder_suggestions.py
+│       # Suggest reorder quantity using SUPPLY_TIME
+│
+├── outputs/
+│   ├── charts/
+│   │   ├── monthly_sales_trend.png
+│   │   ├── fast_vs_slow_products.png
+│   │   └── stock_risk_products.png
+│   │
+│   └── reports/
+│       └── inventory_reorder_insights.txt
+│
+├── requirements.txt
+└── README.md

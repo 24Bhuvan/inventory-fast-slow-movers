@@ -1,0 +1,41 @@
+# 📦 Inventory Fast / Slow Movers Analysis
+
+# 🎯 Objective
+# To identify fast-moving and slow-moving products using monthly sales data, so the business can reorder products on time by considering sales volume, current stock, and supplier lead time, and avoid stock shortages or excess inventory.
+
+# ❗ Upgraded Problem Statement (Based on the Dataset)
+# The sales and inventory dataset contains product-wise monthly sales, current stock levels, and supply time.
+# However, businesses face difficulty in using this data effectively for inventory decisions.
+#
+# Common problems include:
+# - Products with very high monthly sales (UNIT_SALES) may run out of stock because QUANTITY_ON_HAND is low.
+# - Products with low or declining monthly sales continue to be stored, increasing holding cost.
+# - Reorder decisions are often made without considering SUPPLY_TIME, leading to late restocking.
+#
+# Because sales data is spread across multiple months for each product, it is not easy to manually decide:
+# - Which products are fast movers based on consistent high UNIT_SALES
+# - Which products are slow movers with low sales across months
+# - Which products need immediate reordering based on sales rate, stock available, and supply time
+#
+# This project solves the problem by:
+# - Analyzing monthly UNIT_SALES for each PRODUCT_ID
+# - Comparing sales with QUANTITY_ON_HAND
+# - Using SUPPLY_TIME to suggest timely reorder actions
+# - Classifying products as fast, medium, or slow movers using simple rules
+
+# 💻 Programmatic Skills Required
+# (Using simple tools and simple logic)
+#
+# - Basic Python
+#   - Variables, loops, conditions
+# - Pandas
+#   - Reading CSV files
+#   - Grouping data by PRODUCT_ID
+#   - Calculating average monthly sales
+# - Simple Math
+#   - Sales average calculation
+#   - Reorder quantity calculation using supply time
+# - Data Filtering
+#   - Separating fast, medium, and slow movers
+# - Basic Data Visualization (optional)
+#   - Bar charts for monthly sales and product movement
