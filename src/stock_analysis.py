@@ -17,15 +17,21 @@ def analyze_stock_status(
     Returns:
         pd.DataFrame: Stock status with coverage and risk flag
     """
+
+    # Create a copy to avoid modifying the original metrics DataFrame
     df = df.copy()
 
-    # Daily sales rate
+    # Calculate average daily sales by converting monthly sales to daily rate
+    # This represents how many units are sold per day on average
     df["daily_sales"] = df["avg_monthly_sales"] / days_in_month
 
-    # Days of stock left
+    # Calculate how many days the current stock will last
+    # based on the average daily sales rate
     df["stock_coverage_days"] = df["quantity_on_hand"] / df["daily_sales"]
 
-    # Risk flag
+    # Flag products that have stock coverage below the defined risk threshold
+    # These products are at risk of stock-out
     df["stock_risk"] = df["stock_coverage_days"] < risk_threshold_days
 
+    # Return the DataFrame with stock coverage and risk indicators
     return df
